@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "380335020037",
+    "project_id": "cleany-girl",
+    "storage_bucket": "cleany-girl.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:380335020037:android:32bb83ba41ab7e9eaa646c",
+        "android_client_info": {
+          "package_name": "com.example.fronten"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAV45cI3djnOJpVBlera4c22R5fouMpqkU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
