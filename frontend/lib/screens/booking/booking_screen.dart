@@ -190,13 +190,19 @@ class _BookingScreenState extends State<BookingScreen> {
                                 color: AppTheme.textLight,
                                 fontSize: 12,
                               ),
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 12,
+                              ),
                             ),
+                            isExpanded: true, // FIX 1: Prevents overflow in dropdown
                             items: _timeSlots.map((slot) {
                               return DropdownMenuItem(
                                 value: slot,
                                 child: Text(
                                   slot,
-                                  style: GoogleFonts.poppins(fontSize: 14),
+                                  style: GoogleFonts.poppins(fontSize: 13), // Slightly smaller font
+                                  overflow: TextOverflow.ellipsis, // Prevents text overflow
                                 ),
                               );
                             }).toList(),
@@ -313,39 +319,48 @@ class _BookingScreenState extends State<BookingScreen> {
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(20),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    child: Column( // FIX 2: Changed from Row to Column for better responsiveness
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              'Total Price',
-                              style: GoogleFonts.poppins(
-                                color: AppTheme.textLight,
-                                fontSize: 14,
-                              ),
-                            ),
-                            const SizedBox(height: 5),
-                            Text(
-                              '${_totalPrice.toInt()} Baht',
-                              style: GoogleFonts.poppins(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                                color: AppTheme.textDark,
-                              ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Total Price',
+                                  style: GoogleFonts.poppins(
+                                    color: AppTheme.textLight,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                                const SizedBox(height: 5),
+                                Text(
+                                  '${_totalPrice.toInt()} Baht',
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppTheme.textDark,
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
-                        ElevatedButton(
-                          onPressed: _proceedToPayment,
-                          style: ElevatedButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 28,
-                              vertical: 14,
+                        const SizedBox(height: 15),
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: _proceedToPayment,
+                            style: ElevatedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 28,
+                                vertical: 14,
+                              ),
                             ),
+                            child: Text('Proceed to Payment'),
                           ),
-                          child: Text('Proceed to Payment'),
                         ),
                       ],
                     ),
